@@ -2,7 +2,7 @@
   "name": "no-ai-attribution",
   "version": "0.2.12",
   "displayName": "No AI Attribution",
-  "description": "Blocks git commits and GitHub PR/issue commands that mention Claude, Anthropic, Codex, or AI-assistance attribution.",
+  "description": "Blocks git commits and GitHub PR/issue commands that mention Claude, Anthropic, Codex, or AI-assistance attribution, and git writes that would record an AI agent as author or committer.",
   "author": {
     "name": "Avri Chen-Roth",
     "url": "https://github.com/the-mentor"
