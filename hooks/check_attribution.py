@@ -56,6 +56,9 @@ IDENTITY_WRITES = {"commit", "merge", "tag", "notes", "revert", "cherry-pick", "
 READ_ONLY = {"-l", "--list", "-d", "--delete", "--verify", "--abort", "--quit"}
 # Global git options to pass on to `git var` so it reads the same config.
 GIT_VAR_OPTS = {"-c", "--git-dir", "--work-tree"}
+# Env vars from the (not yet approved) command that `git var` may see: only
+# those that change the identity or which repo/config it reads.
+IDENTITY_ENV = re.compile(r"GIT_(AUTHOR|COMMITTER|CONFIG)\w*|GIT_DIR|EMAIL")
 # Flags whose value is a file holding the message/body.
 FILE_FLAGS = {"-F", "--file", "--body-file", "--notes-file", "--input", "-t", "--template"}
 MCP_READ = {"get", "list", "read", "search"}
@@ -113,7 +116,8 @@ def git_writes(command, cwd):
         seg = seg[1:] if persist or seg[:1] == ["env"] else seg
         while seg and re.match(r"[A-Za-z_]\w*=", seg[0]):
             key, value = seg.pop(0).split("=", 1)
-            (env if persist else local)[key] = value
+            if IDENTITY_ENV.fullmatch(key):
+                (env if persist else local)[key] = value
         if not seg or os.path.basename(seg[0]) != "git":
             continue
         gdir, opts, i = d, [], 1

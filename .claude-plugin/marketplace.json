@@ -10,7 +10,7 @@
     {
       "name": "no-ai-attribution",
       "source": "./",
-      "description": "Blocks git commits and GitHub PR/issue commands that mention Claude, Anthropic, Codex, or AI-assistance attribution.",
+      "description": "Blocks git commits and GitHub PR/issue commands that mention Claude, Anthropic, Codex, or AI-assistance attribution, and git writes that would record an AI agent as author or committer.",
       "category": "security"
     }
   ]

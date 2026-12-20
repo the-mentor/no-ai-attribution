@@ -180,6 +180,15 @@ class CheckAttribution(unittest.TestCase):
                     else:
                         self.assertEqual(r.returncode, 0, r.stderr)
 
+    def test_git_var_sees_only_identity_env(self):
+        sys.path.insert(0, str(HOOK.parent))
+        from check_attribution import git_writes
+        cmd = "export LD_PRELOAD=./x.so && PATH=. GIT_AUTHOR_NAME=Jane GIT_DIR=.g git commit -m x"
+        [(_, _, env, _)] = git_writes(cmd, ".")
+        self.assertEqual((env["GIT_AUTHOR_NAME"], env["GIT_DIR"]), ("Jane", ".g"))
+        self.assertEqual(env.get("LD_PRELOAD"), os.environ.get("LD_PRELOAD"))
+        self.assertEqual(env.get("PATH"), os.environ.get("PATH"))
+
     def test_github_mcp_tools(self):
         blocked = [
             ("mcp__agentgateway__github_create_pull_request", {"title": "x", "body": FOOTER}),
