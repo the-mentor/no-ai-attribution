@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.13](https://github.com/the-mentor/no-ai-attribution/compare/v0.2.12...v0.2.13) (2026-12-20)
+
+
+### Bug Fixes
+
+* pass only identity env vars from the command to git var ([#42](https://github.com/the-mentor/no-ai-attribution/issues/42)) ([0118c03](https://github.com/the-mentor/no-ai-attribution/commit/0118c0395e486a1b829546e1760d1d1612af46aa)), closes [#41](https://github.com/the-mentor/no-ai-attribution/issues/41)
+
 ## [0.2.12](https://github.com/the-mentor/no-ai-attribution/compare/v0.2.11...v0.2.12) (2026-10-10)
 
 

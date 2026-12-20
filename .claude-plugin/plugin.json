@@ -1,6 +1,6 @@
 {
   "name": "no-ai-attribution",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "description": "Blocks git commits and GitHub PR/issue commands that mention Claude, Anthropic, Codex, or AI-assistance attribution, and git writes that would record an AI agent as author or committer.",
   "author": {
     "name": "Avri Chen-Roth"
